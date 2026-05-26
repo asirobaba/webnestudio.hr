@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 1 - Adriatic Professional</title>
+  <style>
+    :root {
+      --navy: #12324a;
+      --blue: #1d6fa3;
+      --sand: #f3e9da;
+      --coral: #d96c4a;
+      --white: #ffffff;
+      --text: #183246;
+      --muted: #5f7280;
+      --line: rgba(18, 50, 74, 0.1);
+      --shadow: 0 25px 70px rgba(18, 50, 74, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(29, 111, 163, 0.2), transparent 26%),
+        radial-gradient(circle at 80% 20%, rgba(217, 108, 74, 0.12), transparent 18%),
+        linear-gradient(180deg, #f8f4ec 0%, #f3e9da 100%);
+    }
+    a { color: inherit; }
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 244, 236, 0.82);
+      border-bottom: 1px solid rgba(18, 50, 74, 0.08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+    }
+    .brand-mark::before {
+      width: 120%;
+      height: 120%;
+      left: -20%;
+      bottom: -74%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .brand-mark::after {
+      width: 58%;
+      height: 58%;
+      right: 10%;
+      top: 12%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    nav a {
+      text-decoration: none;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    nav a:hover::after { transform: scaleX(1); }
+    .language-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cta {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 14px 36px rgba(18, 50, 74, 0.2);
+    }
+    .hero { padding: 62px 0 52px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 111, 163, 0.18);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.66);
+    }
+    h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(2.8rem, 6vw, 5.6rem);
+      line-height: 0.96;
+      max-width: 10ch;
+      color: var(--navy);
+    }
+    .lead {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .button {
+      padding: 14px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .button.primary {
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 16px 38px rgba(18, 50, 74, 0.2);
+    }
+    .button.secondary {
+      border: 1px solid rgba(18, 50, 74, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--navy);
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .trust-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(18, 50, 74, 0.1);
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.48), transparent 22%),
+        linear-gradient(145deg, #143048 0%, #1d6fa3 46%, #f3e9da 128%);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .floating {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(18, 50, 74, 0.08);
+      box-shadow: 0 20px 44px rgba(18, 50, 74, 0.16);
+      backdrop-filter: blur(18px);
+      animation: drift 7s ease-in-out infinite;
+    }
+    .browser {
+      top: 40px;
+      left: 34px;
+      right: 34px;
+      height: 214px;
+      border-radius: 26px;
+      padding: 18px;
+    }
+    .browser::before {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffb89f, #f3d8bb, #d9ecfa);
+      margin-bottom: 18px;
+    }
+    .browser-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      height: calc(100% - 30px);
+    }
+    .block {
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(29, 111, 163, 0.12), rgba(18, 50, 74, 0.02));
+      border: 1px solid rgba(18, 50, 74, 0.06);
+    }
+    .pricing-card {
+      top: 284px;
+      left: 18px;
+      width: 230px;
+      padding: 22px;
+      border-radius: 26px;
+      animation-delay: -2s;
+    }
+    .pricing-card h3,
+    .feature-card h3,
+    .mini-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .pricing-card p,
+    .feature-card p,
+    .mini-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .feature-card {
+      right: 22px;
+      bottom: 34px;
+      width: 248px;
+      padding: 22px;
+      border-radius: 26px;
+      animation-delay: -4s;
+    }
+    .mini-panel {
+      left: 276px;
+      bottom: 54px;
+      width: 180px;
+      padding: 18px;
+      border-radius: 22px;
+      animation-delay: -1s;
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    section { padding: 28px 0; }
+    .section-heading {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.05;
+      color: var(--navy);
+    }
+    .section-heading p {
+      margin: 0;
+      max-width: 60ch;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .stat span {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .photo-card,
+    .gallery-card {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .photo-card {
+      min-height: 360px;
+      position: relative;
+      background:
+        linear-gradient(rgba(255,255,255,0.14), rgba(255,255,255,0.14)),
+        linear-gradient(145deg, #2f6e92 0%, #9dc3d9 48%, #f0dcc1 100%);
+    }
+    .photo-card::before {
+      content: "Hero portfolio screenshot / business homepage preview";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--navy);
+      font-weight: 800;
+      border: 1px solid rgba(18, 50, 74, 0.08);
+    }
+    .gallery-card {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .gallery-card h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .gallery-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .thumb {
+      min-height: 122px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0)),
+        linear-gradient(145deg, #1d6fa3, #d3e4ed);
+      border: 1px solid rgba(18, 50, 74, 0.08);
+      position: relative;
+    }
+    .thumb::after {
+      content: "Project image";
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: white;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .pricing {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+    .pricing-highlight {
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, var(--navy), #1b587d);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .pricing-highlight h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+    .pricing-highlight .big {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 8px 0 12px;
+    }
+    .pricing-highlight p {
+      margin: 0;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .pricing-list {
+      display: grid;
+      gap: 14px;
+    }
+    .price-item {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .price-item strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .price-item span,
+    .price-item em {
+      color: var(--muted);
+      line-height: 1.55;
+      font-style: normal;
+    }
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step {
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(29, 111, 163, 0.1);
+      color: var(--blue);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .faq-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .industry-band {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .industry-tile {
+      min-height: 160px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)),
+        linear-gradient(145deg, #315e7a, #d2b89c);
+      border: 1px solid rgba(18, 50, 74, 0.08);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .industry-tile:nth-child(2) {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)), linear-gradient(145deg, #477297, #cfdde7);
+    }
+    .industry-tile:nth-child(3) {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)), linear-gradient(145deg, #6d8f8f, #e6d7ba);
+    }
+    .industry-tile:nth-child(4) {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)), linear-gradient(145deg, #7b624f, #dfe8ee);
+    }
+    .industry-tile span {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.74);
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .cta-panel {
+      margin: 30px 0 60px;
+      padding: 34px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top right, rgba(217, 108, 74, 0.18), transparent 22%),
+        linear-gradient(145deg, rgba(255,255,255,0.84), rgba(255,255,255,0.64));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .cta-panel h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+    .cta-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 54ch;
+    }
+    @media (max-width: 980px) {
+      .hero-grid, .pricing, .cta-panel, .topbar-inner, .visual-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        display: grid;
+        justify-content: stretch;
+      }
+      .strip, .process, .industry-band {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .hero-visual { min-height: 460px; }
+      .browser {
+        left: 18px;
+        right: 18px;
+      }
+      .mini-panel {
+        left: 22px;
+        bottom: 18px;
+        width: 170px;
+      }
+      .pricing-card { width: 200px; }
+      .feature-card { width: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>Studio Coastline</div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#experience">Experience</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <div class="language-switcher">EN | HR | DE | IT | SL</div>
+        <a class="cta" href="#contact">Book a Call</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Web Design For Regional Small Business</div>
+          <h1>Modern websites that look credible and win trust fast.</h1>
+          <p class="lead">
+            Affordable websites and landing pages for salons, restaurants, clinics, consultants,
+            tourism brands, and service businesses across Croatia and nearby markets. Clear process,
+            flexible pricing, and multilingual support built in from the start.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Start From EUR 390</a>
+            <a class="button secondary" href="#services">See Services</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-pill">15+ years in IT</div>
+            <div class="trust-pill">English + regional markets</div>
+            <div class="trust-pill">Flexible custom pricing</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating browser">
+            <div class="browser-grid">
+              <div class="block"></div>
+              <div class="block"></div>
+            </div>
+          </div>
+          <div class="floating pricing-card">
+            <h3>Starter Site</h3>
+            <div class="price">EUR 390+</div>
+            <p>Landing page or compact business site with modern structure, strong CTA, and mobile-ready layout.</p>
+          </div>
+          <div class="floating mini-panel">
+            <h3>Languages</h3>
+            <p>EN, HR, DE, IT, SL support planned into the structure.</p>
+          </div>
+          <div class="floating feature-card">
+            <h3>Built For Trust</h3>
+            <p>Clear pricing, clear service packages, and a professional tone that works for local businesses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="strip">
+        <div class="stat">
+          <strong>15+</strong>
+          <span>Years of practical IT experience behind the delivery and technical setup.</span>
+        </div>
+        <div class="stat">
+          <strong>5 UI languages</strong>
+          <span>Visible language-first design that prepares the site for multilingual rollout.</span>
+        </div>
+        <div class="stat">
+          <strong>Local fit</strong>
+          <span>Created for Croatian and regional small businesses that need credibility without complexity.</span>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <div class="section-heading">
+        <h2>Services designed around small business clarity.</h2>
+        <p>
+          A cleaner mix of offer blocks and visual proof makes this direction easier to scan.
+        </p>
+      </div>
+      <div class="visual-grid">
+        <div class="photo-card"></div>
+        <div class="gallery-card">
+          <h3>Suggested visual area</h3>
+          <p>Use this zone for portfolio previews, device mockups, or sample client layouts.</p>
+          <div class="thumbs">
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+            <div class="thumb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section-heading">
+        <h2>Industries this visual style fits well.</h2>
+        <p>These tiles stand in for future category imagery or local-business examples.</p>
+      </div>
+      <div class="industry-band">
+        <div class="industry-tile"><span>Restaurants</span></div>
+        <div class="industry-tile"><span>Clinics</span></div>
+        <div class="industry-tile"><span>Consultants</span></div>
+        <div class="industry-tile"><span>Tourism</span></div>
+      </div>
+    </section>
+    <section>
+      <div class="cards">
+        <article class="card">
+          <h3>Business Websites</h3>
+          <p>Professional service websites with strong messaging and mobile-friendly layouts.</p>
+        </article>
+        <article class="card">
+          <h3>Landing Pages</h3>
+          <p>Focused pages for offers, bookings, consultations, or local lead generation.</p>
+        </article>
+        <article class="card">
+          <h3>Multilingual Setup</h3>
+          <p>Prepared for English, Croatian, German, Italian, and Slovenian content paths.</p>
+        </article>
+        <article class="card">
+          <h3>Refresh & Redesign</h3>
+          <p>Upgrade outdated sites into modern, credible presentations.</p>
+        </article>
+      </div>
+    </section>
+    <section id="pricing">
+      <div class="section-heading">
+        <h2>Affordable starting points, flexible final scope.</h2>
+        <p>
+          Pricing should feel accessible, but not vague. This direction presents a visible entry point
+          while leaving room for tailored quoting.
+        </p>
+      </div>
+      <div class="pricing">
+        <div class="pricing-highlight">
+          <h3>Visible entry offer</h3>
+          <div class="big">From EUR 390</div>
+          <p>
+            Suitable for a compact business presence, single landing page, or first professional site.
+            More complex multilingual or multi-section builds scale from there.
+          </p>
+        </div>
+        <div class="pricing-list">
+          <div class="price-item">
+            <div>
+              <strong>Landing Page</strong>
+              <span>For a single service, offer, or campaign.</span>
+            </div>
+            <em>Fastest launch</em>
+          </div>
+          <div class="price-item">
+            <div>
+              <strong>Small Business Site</strong>
+              <span>Multi-section presentation with services, pricing, FAQ, and contact.</span>
+            </div>
+            <em>Best general fit</em>
+          </div>
+          <div class="price-item">
+            <div>
+              <strong>Custom Multilingual Build</strong>
+              <span>Expanded scope for several services, languages, or more advanced content.</span>
+            </div>
+            <em>Quoted individually</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="section-heading">
+        <h2>Regional, reliable, and technically grounded.</h2>
+        <p>
+          This concept leans into calm confidence. The visual tone says professional service first,
+          while the copy makes the IT background and multilingual value explicit.
+        </p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>15+ Years In IT</h3>
+          <p>Signals experience and lowers perceived risk immediately.</p>
+        </article>
+        <article class="card">
+          <h3>Regional Business Understanding</h3>
+          <p>Built for local shops, clinics, consultants, salons, and tourism operators.</p>
+        </article>
+        <article class="card">
+          <h3>Simple Collaboration</h3>
+          <p>Brief, build, feedback, launch. Easy for owners who do not want technical overhead.</p>
+        </article>
+      </div>
+    </section>
+    <section id="process">
+      <div class="section-heading">
+        <h2>Simple four-step process.</h2>
+        <p>The page should reassure non-technical buyers that the work is organized and low-friction.</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Discovery</h3>
+          <p>Clarify business type, offer, audience, and any language needs.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Structure</h3>
+          <p>Define sections, messaging, pricing approach, and page priorities.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Design & Build</h3>
+          <p>Create a polished mobile-first site with a clean professional look.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3>Launch</h3>
+          <p>Review final details, publish, and prepare for future language expansion.</p>
+        </div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="section-heading">
+        <h2>FAQ snapshot.</h2>
+        <p>These sample answers show how the tone can stay practical and reassuring.</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <strong>Can the website start in English and add other languages later?</strong>
+          <p>Yes. The design already includes a visible language switcher and can expand into multilingual content over time.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Is there a fixed price for every project?</strong>
+          <p>No. A visible starting price builds clarity, while the final quote stays flexible based on scope and content needs.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Who is this best suited for?</strong>
+          <p>Local and regional businesses that need a credible online presence without agency-level complexity or cost.</p>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="cta-panel">
+      <div>
+        <h2>Built to feel trustworthy from the first screen.</h2>
+        <p>
+          This direction is the safer premium choice. It should work well if the brand needs broad
+          appeal across Croatian and regional small-business sectors.
+        </p>
+      </div>
+      <a class="button primary" href="index.html">Back To Comparison</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Review Options</title>
+  <style>
+    :root {
+      --bg: #f3efe8;
+      --panel: rgba(255, 255, 255, 0.76);
+      --text: #162330;
+      --muted: #5f6b77;
+      --accent: #1d6fa3;
+      --accent-2: #a9c46c;
+      --border: rgba(18, 50, 74, 0.12);
+      --shadow: 0 22px 60px rgba(15, 25, 40, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(29, 111, 163, 0.16), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(169, 196, 108, 0.18), transparent 30%),
+        linear-gradient(180deg, #f8f4ee 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+    .hero {
+      display: grid;
+      gap: 20px;
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 0.95;
+      max-width: 11ch;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .card {
+      display: grid;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .tag {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: white;
+    }
+    .adriatic { background: var(--accent); }
+    .craftsman { background: #263f60; }
+    .preview {
+      min-height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      position: relative;
+    }
+    .preview.adriatic-bg {
+      background:
+        radial-gradient(circle at top right, rgba(217, 108, 74, 0.65), transparent 24%),
+        linear-gradient(145deg, #143048 8%, #1c6d9e 50%, #f3e9da 120%);
+    }
+    .preview.craftsman-bg {
+      background:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(145deg, #0e1a2b 0%, #18314d 52%, #426d9d 100%);
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+    .mini-ui {
+      position: absolute;
+      inset: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .mini-bar, .mini-card {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    .mini-bar { height: 42px; }
+    .mini-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+      min-height: 124px;
+    }
+    .mini-card { min-height: 124px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .actions a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .footer-note {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Design Review</div>
+      <h1>Compare two generated directions.</h1>
+      <p>
+        These are reviewable first-pass concepts based on Option 1 and Option 5 from
+        <code>design-review-options.md</code>. They are intentionally different in tone so you can
+        decide whether the brand should feel more regional-service-led or more technical-builder-led.
+      </p>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <div class="tag adriatic">Option 1</div>
+        <h2>Adriatic Professional</h2>
+        <div class="preview adriatic-bg">
+          <div class="mini-ui">
+            <div class="mini-bar"></div>
+            <div class="mini-columns">
+              <div class="mini-card"></div>
+              <div class="mini-card"></div>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li>Warm, trustworthy, regional premium tone</li>
+          <li>Best for broad small-business appeal</li>
+          <li>Feels like a polished service company</li>
+        </ul>
+        <div class="actions">
+          <a href="option-1-adriatic.html">Open Option 1</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="tag craftsman">Option 5</div>
+        <h2>Modern Tech Craftsman</h2>
+        <div class="preview craftsman-bg">
+          <div class="mini-ui">
+            <div class="mini-bar"></div>
+            <div class="mini-columns">
+              <div class="mini-card"></div>
+              <div class="mini-card"></div>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li>Sharper consultant-builder positioning</li>
+          <li>More technical credibility and structure</li>
+          <li>Better fit if the brand should feel modern and precise</li>
+        </ul>
+        <div class="actions">
+          <a href="option-5-tech-craftsman.html">Open Option 5</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tag adriatic" style="background:#7a5b49;">Option 6</div>
+        <h2>Editorial Flow</h2>
+        <div class="preview" style="background:
+          radial-gradient(circle at 30% 25%, rgba(255,255,255,0.28), transparent 18%),
+          linear-gradient(145deg, #f0dfcd 0%, #c9dce7 45%, #4a718a 100%);">
+          <div class="mini-ui" style="gap:18px;">
+            <div class="mini-card" style="width:58%; min-height:160px; border-radius:90px 90px 18px 18px;"></div>
+            <div class="mini-columns" style="grid-template-columns:0.8fr 1.2fr;">
+              <div class="mini-card" style="min-height:84px;"></div>
+              <div class="mini-card" style="min-height:124px; border-radius:22px 22px 70px 22px;"></div>
+            </div>
+          </div>
+        </div>
+        <ul>
+          <li>Far less card-based and much more fluid</li>
+          <li>Editorial composition with layered imagery</li>
+          <li>Best if you want a calmer, more designed feel</li>
+        </ul>
+        <div class="actions">
+          <a href="option-6-editorial-flow.html">Open Option 6</a>
+        </div>
+      </article>
+    </section>
+    <p class="footer-note">
+      Review both pages, then choose one direction or request a merged version.
+    </p>
+    <p class="footer-note">
+      Logo exploration: <a href="logo-variants-webneststudio.html">10 black-and-white WebNestStudio logo variants</a>
+    </p>
+    <p class="footer-note">
+      Focused refinement: <a href="logo-nest-bowl-experiments.html">Nest Bowl experiments with color, line count, and WWW egg ideas</a>
+    </p>
+  </main>
+</body>
+</html>

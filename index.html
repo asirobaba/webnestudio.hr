@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEBNESTUDIO - Websites</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --ink: #18242e;
+      --sea: #315f7b;
+      --mist: #dfe9ee;
+      --sand: #efe2d2;
+      --clay: #b86f53;
+      --line: rgba(24, 36, 46, 0.12);
+      --muted: #667784;
+      --paper: #fbf7f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(49, 95, 123, 0.1), transparent 28%),
+        linear-gradient(180deg, #fcf8f2 0%, var(--paper) 100%);
+    }
+    a { color: inherit; }
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 75px;
+      overflow: visible;
+      backdrop-filter: blur(12px);
+      background: rgba(251, 247, 242, 0.86);
+      border-bottom: 1px solid rgba(24, 36, 46, 0.08);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: max-content 1fr auto;
+      align-items: center;
+      gap: 20px;
+      height: 75px;
+      padding: 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      height: 75px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      justify-content: center;
+    }
+    nav a {
+      text-decoration: none;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    nav a:hover::after { transform: scaleX(1); }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      opacity: 0.58;
+    }
+    .lang button.is-active,
+    .lang button:hover {
+      opacity: 1;
+    }
+    .lang button.is-active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .lang span {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+    .cta {
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .hero {
+      padding: 54px 0 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sea);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      line-height: 0.92;
+      font-weight: 600;
+      max-width: 8ch;
+    }
+    .lead {
+      margin: 0;
+      max-width: 50ch;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.06rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .button {
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .button.primary {
+      background: var(--ink);
+      color: white;
+    }
+    .button.secondary {
+      color: var(--ink);
+      border: 1px solid rgba(24, 36, 46, 0.14);
+      background: rgba(255,255,255,0.55);
+    }
+    .consultation-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(12, 24, 32, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .consultation-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .consultation-dialog {
+      width: min(620px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      overflow: auto;
+      border-radius: 28px;
+      padding: 28px;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(12, 24, 32, 0.28);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+    .consultation-modal.is-open .consultation-dialog {
+      transform: translateY(0) scale(1);
+    }
+    .consultation-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+    .consultation-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1;
+      font-weight: 600;
+    }
+    .consultation-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .modal-close {
+      border: 0;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      background: rgba(24, 36, 46, 0.08);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .consultation-form {
+      display: grid;
+      gap: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+    .form-field label {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid rgba(24, 36, 46, 0.16);
+      border-radius: 16px;
+      padding: 13px 14px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font: inherit;
+    }
+    .form-field textarea {
+      min-height: 132px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: 2px solid rgba(49, 95, 123, 0.28);
+      border-color: rgba(49, 95, 123, 0.48);
+    }
+    .required-mark {
+      color: var(--clay);
+    }
+    .form-status {
+      min-height: 1.2em;
+      margin: 0;
+      color: var(--sea);
+      font-weight: 800;
+    }
+    body.modal-open {
+      overflow: hidden;
+    }
+    .hero-media {
+      position: relative;
+      min-height: 620px;
+    }
+    .hero-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 78%;
+      height: 78%;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        url("Hero.png") center / cover no-repeat;
+    }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(12, 24, 32, 0.05) 0%,
+        rgba(12, 24, 32, 0.25) 55%,
+        rgba(12, 24, 32, 0.65) 100%
+      );
+      pointer-events: none;
+    }
+    .floating-note {
+      position: absolute;
+      left: 0;
+      bottom: 24px;
+      width: 40%;
+      padding: 18px 14px 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: Arial, Helvetica, sans-serif;
+      background: rgba(251,247,242,0.72);
+    }
+    .floating-note strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .floating-note span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .side-strip {
+      position: absolute;
+      right: 32px;
+      bottom: calc(22% + 32px);
+      z-index: 2;
+      max-width: 180px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .side-strip p {
+      margin: 0;
+      color: white;
+      line-height: 1.7;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      margin-left: 2px;
+      background: currentColor;
+      vertical-align: -0.08em;
+      animation: cursor-blink 0.85s steps(1) infinite;
+    }
+    @keyframes cursor-blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+    .ribbon {
+      margin: 10px 0 44px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .ribbon-item strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .ribbon-item span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    section {
+      padding: 28px 0 40px;
+      scroll-margin-top: 95px;
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 30px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 0.98;
+      font-weight: 600;
+    }
+    .section-header p {
+      margin: 8px 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.8;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .service-flow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+    .service-list {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .service-line {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+    }
+    .service-line:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .service-code {
+      color: var(--sea);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+    .service-line h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+    }
+    .service-line p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .editorial-collage {
+      position: relative;
+      min-height: 520px;
+    }
+    .shape-a,
+    .shape-b,
+    .shape-c {
+      position: absolute;
+      background-size: cover;
+      background-position: center;
+    }
+    .shape-a {
+      top: 0;
+      left: 8%;
+      width: 54%;
+      height: 54%;
+      border-radius: 180px 180px 24px 24px;
+      background:
+        linear-gradient(rgba(255,255,255,0.08), rgba(12,24,32,0.16)),
+        url("baker.png") center / cover no-repeat;
+    }
+    .shape-b {
+      right: 0;
+      top: 16%;
+      width: 42%;
+      height: 34%;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(255,255,255,0.08), rgba(12,24,32,0.16)),
+        url("barista.png") center / cover no-repeat;
+    }
+    .shape-c {
+      left: 0;
+      bottom: 0;
+      width: 62%;
+      height: 30%;
+      border-radius: 28px 28px 120px 28px;
+      background:
+        linear-gradient(rgba(255,255,255,0.08), rgba(12,24,32,0.16)),
+        url("Barber.png") center / cover no-repeat;
+    }
+    .shape-label {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(251,247,242,0.78);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pricing-flow {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .pricing-number {
+      padding: 12px 0 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .pricing-number span {
+      display: block;
+      font-family: Arial, Helvetica, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      color: var(--sea);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .pricing-number strong {
+      display: block;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.95;
+      font-weight: 600;
+    }
+    .pricing-subtext {
+      display: block;
+      margin-top: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pricing-order {
+      display: inline-flex;
+      margin-top: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .pricing-copy .pricing-order {
+      justify-self: end;
+    }
+    .pricing-copy {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .pricing-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .pricing-points {
+      display: grid;
+      gap: 12px;
+    }
+    .pricing-points div {
+      padding-left: 18px;
+      position: relative;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .pricing-points div::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--clay);
+    }
+    .process-band {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .process-step {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .process-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .process-step strong {
+      display: block;
+      color: var(--sea);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .process-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--ink);
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex: 0 0 auto;
+      opacity: 0.92;
+    }
+    .process-step h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+    }
+    .process-step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .closing {
+      padding: 34px 0 64px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .closing h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1;
+      font-weight: 600;
+    }
+    .closing p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 52ch;
+    }
+    .closing-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .site-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .footer-contact {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .footer-contact a:hover {
+      color: var(--ink);
+    }
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-header,
+      .service-flow,
+      .pricing-flow,
+      .closing {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        grid-template-columns: auto 1fr;
+      }
+      .toolbar {
+        justify-content: flex-end;
+      }
+      .ribbon,
+      .process-band {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        min-height: 540px;
+      }
+      .hero-photo {
+        width: 100%;
+        height: 68%;
+      }
+      .side-strip {
+        bottom: calc(32% + 32px);
+      }
+      .floating-note {
+        width: 58%;
+      }
+    }
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .topbar-inner {
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+      }
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+      }
+      .lang {
+        font-size: 0.62rem;
+      }
+      .cta {
+        padding: 8px 10px;
+        font-size: 0.72rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .consultation-dialog {
+        padding: 22px;
+      }
+      .hero-media {
+        min-height: 460px;
+      }
+      .floating-note,
+      .side-strip {
+        position: static;
+        width: auto;
+        margin-top: 18px;
+      }
+      .side-strip {
+        border-left: 0;
+        padding-left: 0;
+        max-width: none;
+      }
+      .side-strip p {
+        color: var(--ink);
+        text-shadow: none;
+      }
+      .service-line {
+        grid-template-columns: 1fr;
+      }
+      .site-footer-inner,
+      .footer-contact {
+        display: grid;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="WEBNESTUDIO home">
+        <span class="brand-name">WEBNESTUDIO</span>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="toolbar">
+        <div class="lang" aria-label="Choose language">
+          <button type="button" data-lang="HR" class="is-active" aria-pressed="true">HR</button>
+          <span>|</span>
+          <button type="button" data-lang="IT" aria-pressed="false">IT</button>
+          <span>|</span>
+          <button type="button" data-lang="SL" aria-pressed="false">SL</button>
+          <span>|</span>
+          <button type="button" data-lang="DE" aria-pressed="false">DE</button>
+          <span>|</span>
+          <button type="button" data-lang="EN" aria-pressed="false">EN</button>
+        </div>
+        <a class="cta" href="#" data-consultation-open>Book Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Big-business quality. Local-business price.</div>
+          <h1>Your reputation is online. Your website should be too.</h1>
+          <p class="lead">
+            From barbers to plumbers to cafes — if your customers love you on Google but can't find you
+            online, that's costing you real business. We build clean, professional websites for local
+            businesses in 2–3 weeks, starting at EUR 199.00.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#pricing">Get Your Website — EUR 199</a>
+            <a class="button secondary" href="#services">See How It Works</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="hero-photo"></div>
+          <div class="floating-note">
+            <strong>10+ years experience</strong>
+            <span>A team of professionals with over 10 years of experience building for major companies — now bringing that quality to local businesses.</span>
+          </div>
+          <div class="side-strip">
+            <p class="typewriter" data-text="You built a great reputation. Your website should show it."><span class="typewriter-text"></span><span class="typing-cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon">
+      <div class="ribbon-item">
+        <strong>From EUR 199.00</strong>
+        <span>No hidden costs. Flexible scope and pricing for larger businesses.</span>
+      </div>
+      <div class="ribbon-item">
+        <strong>Exceptional support</strong>
+        <span>Hands-on help at launch, plus simple training so you can update content yourself — without paying us every time.</span>
+      </div>
+      <div class="ribbon-item">
+        <strong>2–3 week delivery</strong>
+        <span>Go live in 2–3 weeks without compromising quality or security.</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="section-header">
+        <h2>Your business deserves to be seen.</h2>
+        <p>
+          10+ years building software for major companies means your website gets proper structure,
+          performance, and reliability — so customers can find you, trust you, and contact you with confidence.
+        </p>
+      </div>
+      <div class="service-flow">
+        <div class="service-list">
+          <div class="service-line">
+            <div class="service-code">01 / Reliability</div>
+            <div>
+              <h3>Built to the same standards as software for major companies.</h3>
+              <p>No broken links six months later. No mystery outages. No "my nephew built it" problems.</p>
+            </div>
+          </div>
+          <div class="service-line">
+            <div class="service-code">02 / Performance</div>
+            <div>
+              <h3>Fast-loading pages, properly optimised from day one.</h3>
+              <p>Slow sites lose customers before they read a single word. Yours will load in under 2 seconds.</p>
+            </div>
+          </div>
+          <div class="service-line">
+            <div class="service-code">03 / Local Market Fit</div>
+            <div>
+              <h3>Built around how your customers actually choose.</h3>
+              <p>The structure, wording, and customer journey are tailored from day one — not added later as an afterthought.</p>
+            </div>
+          </div>
+        </div>
+        <div class="editorial-collage">
+          <div class="shape-a"><div class="shape-label">Bakery website</div></div>
+          <div class="shape-b"><div class="shape-label">Cafe story</div></div>
+          <div class="shape-c"><div class="shape-label">Barber booking</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-header">
+        <h2>A professional website costs less than one month of ads.</h2>
+        <p>
+          A compact 1–3 page site for EUR 199.00. Booking integrations or custom
+          scope is quoted transparently. No retainer. No surprises. You own everything.
+        </p>
+      </div>
+      <div class="pricing-flow">
+        <div class="pricing-number">
+          <span>Launch Offer — First 10 Clients</span>
+          <strong>EUR 199.00</strong>
+          <small class="pricing-subtext">Regular price: EUR 390</small>
+        </div>
+        <div class="pricing-copy">
+          <p>
+            We're building case studies in this space and want 10 strong examples. You get big-business
+            quality at half the price. We get proof of concept. Straightforward.
+          </p>
+          <div class="pricing-points">
+            <div>1-3 pages, mobile-ready, fast-loading</div>
+            <div>Full ownership — code, domain, hosting choice is yours</div>
+            <div>14 days post-launch support included</div>
+          </div>
+          <a class="button primary pricing-order" href="#" data-consultation-open data-modal-mode="order">Order Website</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-header">
+        <h2>From brief to live in about two weeks.</h2>
+        <p>
+          You run your business. We handle the tech, the decisions, and the timeline — and check in
+          at each step so nothing comes as a surprise.
+        </p>
+      </div>
+      <div class="process-band">
+        <div class="process-step">
+          <div class="process-meta">
+            <strong>01</strong>
+            <svg class="process-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="m13.4 16.7-8.2 1.75a1.25 1.25 0 0 1-1.48-.94L3 14.65a1.43 1.43 0 0 1 .92-1.69l18-5.92"/>
+              <path d="m18.1 15.65 5.78-1.23"/>
+              <path d="m21.33 28-4.14-8.28"/>
+              <path d="M21.98 7.92a2.67 2.67 0 0 1 1.94-3.23l1.45-.36a1.33 1.33 0 0 1 1.62.97l2.02 8.08a1.33 1.33 0 0 1-.97 1.62l-1.45.36a2.67 2.67 0 0 1-3.23-1.94z"/>
+              <path d="m8.2 11.5 1.49 5.94"/>
+              <path d="m10.67 28 4.14-8.28"/>
+              <circle cx="16" cy="17.33" r="2.67"/>
+            </svg>
+          </div>
+          <h3>Discovery</h3>
+          <p>A 30-min session to walk through your business, pick a template direction, define your main audience, and capture what makes you different.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-meta">
+            <strong>02</strong>
+            <svg class="process-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect width="8" height="4" x="12" y="4" rx="1" ry="1"/>
+              <path d="M20 6h2a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/>
+              <path d="M16 14h5"/>
+              <path d="M16 21h5"/>
+              <path d="M12 14h.01"/>
+              <path d="M12 21h.01"/>
+            </svg>
+          </div>
+          <h3>Plan</h3>
+          <p>We finalise the pages, layout, content, and images together — so nothing is guesswork when the build starts.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-meta">
+            <strong>03</strong>
+            <svg class="process-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="m19 16-12.5 12.5a1.35 1.35 0 0 1-4-4L16 12"/>
+              <path d="m23 20 5.3-5.3"/>
+              <path d="m27.3 15.3-2.55-2.55a2.7 2.7 0 0 1-.78-1.88v-.46a2.7 2.7 0 0 0-.78-1.88l-2.2-2.2A8 8 0 0 0 15.35 4H10.7l1.66 1.66a8 8 0 0 1 2.34 5.66v2.02L17.35 16h1.56a2.7 2.7 0 0 1 1.88.78l2.55 2.55"/>
+            </svg>
+          </div>
+          <h3>Build</h3>
+          <p>Implementation, review of final results, and a feedback round to get everything right before we go live.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-meta">
+            <strong>04</strong>
+            <svg class="process-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 20v6.7s4.04-.73 5.33-2.67c1.44-2.16 0-6.67 0-6.67"/>
+              <path d="M6 22c-2 1.68-2.67 6.67-2.67 6.67s4.99-.67 6.67-2.67c.95-1.12.93-2.84-.12-3.88A2.9 2.9 0 0 0 6 22"/>
+              <path d="M12 16a29.3 29.3 0 0 1 2.67-5.27A17.17 17.17 0 0 1 29.33 2.67c0 3.63-1.04 10-8 14.67A29.9 29.9 0 0 1 16 20z"/>
+              <path d="M12 16H5.33s.73-4.04 2.67-5.33c2.16-1.44 6.67.07 6.67.07"/>
+            </svg>
+          </div>
+          <h3>Launch</h3>
+          <p>Rollout and go-live. 14 days of hypercare included — minor updates, tweaks, and questions covered at no extra cost.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="closing">
+      <div>
+        <h2>Bring in more customers with a website that earns trust at first glance.</h2>
+        <p>
+          Whether you already have great Google reviews, an outdated website, or no website at all, we can help you create a clear, professional online presence that works for your business. Not happy with the result? You don't pay. Simple as that.
+        </p>
+      </div>
+      <div class="closing-actions">
+        <a class="button secondary" href="#" data-consultation-open>Book Free Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span class="footer-brand">WEBNESTUDIO</span>
+        <span>&copy; 2026. All rights reserved.</span>
+      </div>
+      <div class="footer-contact" aria-label="Contact information">
+        <a href="mailto:info@webnestudio.hr">info@webnestudio.hr</a>
+        <a href="tel:+385957421508">+385 95 742 1508</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="consultation-modal" id="consultation-modal" aria-hidden="true">
+    <div class="consultation-dialog" role="dialog" aria-modal="true" aria-labelledby="consultation-title">
+      <div class="consultation-header">
+        <div>
+          <h2 id="consultation-title">Book Free Consultation</h2>
+          <p>Tell us a little about your business and we’ll get back to you with the best next step.</p>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close consultation form" data-consultation-close>&times;</button>
+      </div>
+      <form class="consultation-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="27a2f2d4-4572-4e85-865e-49c29e3fc9d7">
+        <input type="hidden" name="language" value="HR">
+        <input type="hidden" name="redirect" value="/thank-you.html?lang=HR">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="consultation-name">Name <span class="required-mark">*</span></label>
+            <input id="consultation-name" name="name" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="form-field">
+            <label for="consultation-last-name">Last name</label>
+            <input id="consultation-last-name" name="lastName" type="text" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="consultation-email">Email <span class="required-mark">*</span></label>
+            <input id="consultation-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="consultation-phone">Phone number</label>
+            <input id="consultation-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="consultation-details">Request details <span class="required-mark">*</span></label>
+          <textarea id="consultation-details" name="message" required placeholder="Share a few details about your business and what you need. we’ll review it and get back to you with the best next step."></textarea>
+        </div>
+        <p class="form-status" aria-live="polite"></p>
+        <button class="button primary" type="submit">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const modal = document.querySelector("#consultation-modal");
+      if (!modal) return;
+
+      const openButtons = document.querySelectorAll("[data-consultation-open]");
+      const closeButtons = modal.querySelectorAll("[data-consultation-close]");
+      const firstField = modal.querySelector("input:not([type='hidden'])");
+      let lastFocusedElement = null;
+
+      const openModal = (mode = "consultation") => {
+        lastFocusedElement = document.activeElement;
+        modal.dataset.modalMode = mode;
+        if (typeof window.updateConsultationModalTitle === "function") {
+          window.updateConsultationModalTitle();
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        window.setTimeout(() => {
+          if (firstField) {
+            firstField.focus();
+          }
+        }, 80);
+      };
+
+      const closeModal = () => {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      };
+
+      openButtons.forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          openModal(button.dataset.modalMode || "consultation");
+        });
+      });
+
+      closeButtons.forEach((button) => {
+        button.addEventListener("click", closeModal);
+      });
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+    })();
+
+  <script src="translations.js"></script>
+
+    (() => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const headerOffset = 95;
+      const duration = 850;
+      const easeOutCubic = (progress) => 1 - Math.pow(1 - progress, 3);
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const hash = link.getAttribute("href");
+          if (!hash || hash === "#") return;
+
+          const target = document.querySelector(hash);
+          if (!target) return;
+
+          event.preventDefault();
+
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+          const startTop = window.scrollY;
+          const distance = targetTop - startTop;
+
+          if (prefersReducedMotion) {
+            window.scrollTo(0, targetTop);
+            history.pushState(null, "", hash);
+            return;
+          }
+
+          let startTime = null;
+          const animateScroll = (currentTime) => {
+            if (startTime === null) {
+              startTime = currentTime;
+            }
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            window.scrollTo(0, startTop + distance * easeOutCubic(progress));
+
+            if (progress < 1) {
+              window.requestAnimationFrame(animateScroll);
+            } else {
+              history.pushState(null, "", hash);
+            }
+          };
+
+          window.requestAnimationFrame(animateScroll);
+        });
+      });
+    })();
+
+    (() => {
+      const revealItems = document.querySelectorAll(
+        ".ribbon-item, section .section-header, .service-line, .editorial-collage, .pricing-flow, .process-step, .closing > div"
+      );
+
+      if (!revealItems.length) return;
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      revealItems.forEach((item, index) => {
+        item.classList.add("scroll-reveal");
+        item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+      });
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.16,
+          rootMargin: "0px 0px -8% 0px",
+        }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebNestStudio Nest Bowl Experiments</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #1b1b1b;
+      --muted: #666;
+      --line: rgba(0,0,0,0.08);
+      --panel: rgba(255,255,255,0.72);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(70, 122, 150, 0.12), transparent 24%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+    }
+    .wrap {
+      width: min(1320px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 60px;
+    }
+    .hero {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.96;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 78ch;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.05);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      padding: 18px 18px 0;
+    }
+    .card-head strong {
+      font-size: 1rem;
+    }
+    .card-head span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .stage {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      padding: 14px 18px;
+    }
+    .notes {
+      padding: 0 18px 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.93rem;
+    }
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    svg {
+      width: min(300px, 92%);
+      height: auto;
+      display: block;
+    }
+    .dark {
+      background: linear-gradient(180deg, #17212b 0%, #223241 100%);
+    }
+    .dark .notes, .dark .card-head span, .dark .card-head strong {
+      color: #eef3f6;
+    }
+    .sand {
+      background: linear-gradient(180deg, #f7efe3 0%, #e9d7c1 100%);
+    }
+    .sea {
+      background: linear-gradient(180deg, #edf4f7 0%, #d3e3ea 100%);
+    }
+    .clay {
+      background: linear-gradient(180deg, #f5ebe7 0%, #e9d3cc 100%);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Second Round</div>
+      <h1>Nest Bowl refinements for WebNestStudio.</h1>
+      <p>
+        This round stays within the same logo family and varies only the important parts: how many
+        nest lines to use, how large or small the egg should be, whether the egg can become a subtle
+        `WWW` shape, and how the mark behaves with warmer or cooler brand backgrounds.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card sand">
+        <div class="card-head"><strong>A1. Original Bowl Direction</strong><span>baseline</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="8" fill="#1D1D1D"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Reference point. Balanced, readable, and still the safest premium option.</div>
+      </article>
+
+      <article class="card sea">
+        <div class="card-head"><strong>A2. More Lines</strong><span>denser nest</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 122C94 156 180 156 205 122" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M75 115C100 137 176 137 199 115" stroke="#1D1D1D" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M81 108C103 126 172 126 194 108" stroke="#1D1D1D" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M88 100C108 113 168 114 187 100" stroke="#1D1D1D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M95 93C113 103 163 104 180 94" stroke="#1D1D1D" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="138" cy="83" r="7" fill="#1D1D1D"/>
+            <path d="M59 120C78 74 106 49 138 48C170 49 199 75 218 120" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Feels more obviously nest-like, but starts to get a bit busier at smaller sizes.</div>
+      </article>
+
+      <article class="card clay">
+        <div class="card-head"><strong>A3. Fewer Lines</strong><span>cleaner nest</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M73 121C98 152 177 152 202 121" stroke="#1D1D1D" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M82 109C104 127 172 127 194 109" stroke="#1D1D1D" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M92 97C112 110 164 110 184 97" stroke="#1D1D1D" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="138" cy="83" r="8.5" fill="#1D1D1D"/>
+            <path d="M58 118C76 75 104 51 138 50C171 51 198 75 216 118" stroke="#1D1D1D" stroke-width="2.6"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Cleaner and more luxurious. This may be the best balance if you want minimal, not rustic.</div>
+      </article>
+
+      <article class="card sand">
+        <div class="card-head"><strong>B1. Small Egg</strong><span>quieter center</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="5.5" fill="#1D1D1D"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">More subtle. The nest becomes primary and the egg stops competing with the wordmark.</div>
+      </article>
+
+      <article class="card sea">
+        <div class="card-head"><strong>B2. Large Egg</strong><span>stronger symbol</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="138" cy="86" rx="11" ry="13" fill="#1D1D1D"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">More iconic and recognizable, but more literal. Better if you want the nest symbol to lead.</div>
+      </article>
+
+      <article class="card clay">
+        <div class="card-head"><strong>C1. WWW Egg</strong><span>subtle hidden idea</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M126 94L131 77L138 92L145 77L150 94" stroke="#1D1D1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Best hidden-concept version so far. Reads as a crafted egg up close without becoming too gimmicky.</div>
+      </article>
+
+      <article class="card sand">
+        <div class="card-head"><strong>C2. WWW Egg Bold</strong><span>more literal</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="138" cy="86" rx="16" ry="17" stroke="#1D1D1D" stroke-width="2.5"/>
+            <path d="M124 92L129 76L136 90L143 76L148 92L154 76" stroke="#1D1D1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#1D1D1D" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#1D1D1D">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Interesting conceptually, but probably too descriptive. Less elegant than the subtler version.</div>
+      </article>
+
+      <article class="card dark">
+        <div class="card-head"><strong>D1. Dark Background</strong><span>premium website header</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#F4EEE5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#F4EEE5" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#F4EEE5" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="8" fill="#D8B184"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#F4EEE5" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#F4EEE5">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Strong premium feel. Good if the final website uses darker hero photography or a darker nav state.</div>
+      </article>
+
+      <article class="card sea">
+        <div class="card-head"><strong>D2. Sea Blue Accent</strong><span>regional / clean</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#244356" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#244356" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#244356" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="8" fill="#4F87A4"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#244356" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#244356">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Probably the strongest non-black option for this brand. Clean, coastal, and regional without being obvious.</div>
+      </article>
+
+      <article class="card clay">
+        <div class="card-head"><strong>D3. Warm Clay Accent</strong><span>natural / handmade</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 120C96 154 178 154 202 120" stroke="#3D2A24" stroke-width="4" stroke-linecap="round"/>
+            <path d="M78 113C100 133 173 133 196 113" stroke="#3D2A24" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 105C104 120 170 120 189 105" stroke="#3D2A24" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="8" fill="#B86F53"/>
+            <path d="M58 118C76 74 105 50 138 48C170 50 199 74 217 118" stroke="#3D2A24" stroke-width="2.5"/>
+            <text x="34" y="186" font-size="30" font-family="Georgia" font-weight="600" fill="#3D2A24">WebNestStudio</text>
+          </svg>
+        </div>
+        <div class="notes">Warmer and more human. Better if the brand should feel handcrafted, personal, and boutique.</div>
+      </article>
+
+      <article class="card sand">
+        <div class="card-head"><strong>E1. Icon Only</strong><span>favicon / social</span></div>
+        <div class="stage">
+          <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="28" width="164" height="164" rx="38" fill="#F8F1E5"/>
+            <path d="M58 120C77 145 142 145 161 120" stroke="#1D1D1D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M63 112C83 128 138 128 156 112" stroke="#1D1D1D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M69 104C87 116 133 116 150 104" stroke="#1D1D1D" stroke-width="3.7" stroke-linecap="round"/>
+            <circle cx="109" cy="88" r="9" fill="#B86F53"/>
+            <path d="M46 118C59 81 84 59 109 57C134 59 159 81 172 118" stroke="#1D1D1D" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="notes">Useful companion mark. Strong candidate for social avatar or browser icon if this family is selected.</div>
+      </article>
+    </section>
+
+    <div class="footer">
+      Current strongest options from this focused round:
+      `A3` for minimal premium,
+      `C1` for the subtle `WWW` idea,
+      `D2` for the likely best brand color direction,
+      and `E1` as the companion icon.
+      If you want, I can now turn 2 or 3 of these into final polished SVG logo files.
+    </div>
+  </main>
+</body>
+</html>
