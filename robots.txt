@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /archive/
+Disallow: /thank-you.html
+
+Sitemap: https://webnestudio.com/sitemap.xml

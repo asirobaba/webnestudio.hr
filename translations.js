@@ -1,7 +1,9 @@
 (() => {
       const translations = {
         EN: {
-          title: "WEBNESTUDIO - Websites",
+          title: "Professional Websites for Local Businesses from EUR 199 | WEBNESTUDIO",
+          metaDescription: "Professional websites for barbers, plumbers, cafes and other local businesses. Fast 2–3 week delivery, fair pricing from EUR 199. Book a free consultation.",
+          ogLocale: "en_US",
           navServices: "Services",
           navPricing: "Pricing",
           navProcess: "Process",
@@ -72,7 +74,9 @@
           validationEmail: "Please enter a valid email address."
         },
         HR: {
-          title: "WEBNESTUDIO - Web stranice",
+          title: "Izrada web stranica za male tvrtke od EUR 199 | WEBNESTUDIO",
+          metaDescription: "Profesionalne web stranice za frizerske salone, vodoinstalatere, kafiće i druga lokalna poduzeća. Brza izrada za 2–3 tjedna, fer cijena od EUR 199. Naručite besplatne konzultacije.",
+          ogLocale: "hr_HR",
           navServices: "Usluge",
           navPricing: "Cijene",
           navProcess: "Proces",
@@ -143,7 +147,9 @@
           validationEmail: "Molimo unesite ispravnu email adresu."
         },
         DE: {
-          title: "WEBNESTUDIO - Websites",
+          title: "Professionelle Websites für lokale Unternehmen ab EUR 199 | WEBNESTUDIO",
+          metaDescription: "Professionelle Websites für Barber, Klempner, Cafés und andere lokale Unternehmen. Schnelle Lieferung in 2–3 Wochen, faire Preise ab EUR 199. Kostenlose Beratung buchen.",
+          ogLocale: "de_DE",
           navServices: "Leistungen",
           navPricing: "Preise",
           navProcess: "Prozess",
@@ -214,7 +220,9 @@
           validationEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein."
         },
         IT: {
-          title: "WEBNESTUDIO - Siti web",
+          title: "Siti web professionali per attività locali da EUR 199 | WEBNESTUDIO",
+          metaDescription: "Siti web professionali per barbieri, idraulici, bar e altre attività locali. Consegna rapida in 2–3 settimane, prezzi onesti da EUR 199. Prenota una consulenza gratuita.",
+          ogLocale: "it_IT",
           navServices: "Servizi",
           navPricing: "Prezzi",
           navProcess: "Processo",
@@ -285,7 +293,9 @@
           validationEmail: "Inserisci un indirizzo email valido."
         },
         SL: {
-          title: "WEBNESTUDIO - Spletne strani",
+          title: "Profesionalne spletne strani za lokalna podjetja od EUR 199 | WEBNESTUDIO",
+          metaDescription: "Profesionalne spletne strani za brivce, vodoinštalaterje, kavarne in druga lokalna podjetja. Hitra izdelava v 2–3 tednih, poštene cene od EUR 199. Rezervirajte brezplačen posvet.",
+          ogLocale: "sl_SI",
           navServices: "Storitve",
           navPricing: "Cene",
           navProcess: "Proces",
@@ -522,6 +532,25 @@
         });
 
         document.documentElement.lang = language.toLowerCase();
+
+        // SEO: update meta tags dynamically when language changes
+        const setMetaContent = (selector, value) => {
+          const el = document.querySelector(selector);
+          if (el && value) el.setAttribute("content", value);
+        };
+        if (copy.metaDescription) {
+          setMetaContent('meta[name="description"]', copy.metaDescription);
+          setMetaContent('meta[property="og:description"]', copy.metaDescription);
+          setMetaContent('meta[name="twitter:description"]', copy.metaDescription);
+        }
+        if (copy.title) {
+          setMetaContent('meta[property="og:title"]', copy.title);
+          setMetaContent('meta[name="twitter:title"]', copy.title);
+        }
+        if (copy.ogLocale) {
+          setMetaContent('meta[property="og:locale"]', copy.ogLocale);
+        }
+
         const languageInput = document.querySelector('input[name="language"]');
         if (languageInput) {
           languageInput.value = language;
