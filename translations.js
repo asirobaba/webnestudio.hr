@@ -528,7 +528,10 @@
         }
         const redirectInput = document.querySelector('input[name="redirect"]');
         if (redirectInput) {
-          redirectInput.value = `/thank-you.html?lang=${encodeURIComponent(language)}`;
+          const siteOrigin = window.location.protocol === "http:" || window.location.protocol === "https:"
+            ? window.location.origin
+            : "https://webnestudio.hr";
+          redirectInput.value = `${siteOrigin}/thank-you.html?lang=${encodeURIComponent(language)}`;
         }
         document.querySelectorAll("[data-lang]").forEach((button) => {
           const isActive = button.dataset.lang === language;
