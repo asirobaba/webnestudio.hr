@@ -199,23 +199,36 @@
       padding: 24px;
       background: rgba(12, 24, 32, 0.58);
       opacity: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
       pointer-events: none;
       transition: opacity 0.22s ease;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .consultation-modal::-webkit-scrollbar {
+      display: none;
     }
     .consultation-modal.is-open {
       opacity: 1;
       pointer-events: auto;
     }
     .consultation-dialog {
-      width: min(620px, 100%);
+      width: min(620px, calc(100vw - 48px));
       max-height: min(760px, calc(100vh - 48px));
-      overflow: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
       border-radius: 28px;
       padding: 28px;
       background: var(--paper);
       box-shadow: 0 24px 80px rgba(12, 24, 32, 0.28);
       transform: translateY(14px) scale(0.98);
       transition: transform 0.22s ease;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .consultation-dialog::-webkit-scrollbar {
+      display: none;
     }
     .consultation-modal.is-open .consultation-dialog {
       transform: translateY(0) scale(1);
@@ -263,6 +276,7 @@
     .form-field {
       display: grid;
       gap: 7px;
+      min-width: 0;
     }
     .form-field label {
       font-weight: 800;
@@ -759,10 +773,41 @@
         grid-template-columns: 1fr;
       }
       .consultation-dialog {
-        padding: 22px;
+        width: calc(100vw - 16px);
+        max-height: calc(100vh - 16px);
+        padding: 18px;
+        border-radius: 22px;
+      }
+      .consultation-header {
+        margin-bottom: 14px;
+      }
+      .consultation-header h2 {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+      }
+      .consultation-form {
+        gap: 10px;
+      }
+      .form-field {
+        gap: 5px;
+      }
+      .form-field input,
+      .form-field textarea {
+        padding: 10px 12px;
+      }
+      .form-field textarea {
+        min-height: 96px;
+      }
+      .consultation-form .button.primary {
+        padding: 11px 16px;
       }
       .hero-media {
-        min-height: 460px;
+        min-height: 0;
+      }
+      .hero-photo {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
       }
       .floating-note,
       .side-strip {
@@ -1129,8 +1174,9 @@
 
     })();
 
+  </script>
   <script src="translations.js"></script>
-
+  <script>
     (() => {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const headerOffset = 95;
