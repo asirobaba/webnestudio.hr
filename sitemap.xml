@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://webnestudio.com/</loc>
+    <loc>https://webnestudio.hr/</loc>
     <lastmod>2026-05-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://webnestudio.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://webnestudio.com/" />
+    <xhtml:link rel="alternate" hreflang="hr" href="https://webnestudio.hr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webnestudio.hr/" />
   </url>
 </urlset>
